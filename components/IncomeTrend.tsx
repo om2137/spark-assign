@@ -32,7 +32,7 @@ export default function IncomeTrendChart({ data }: Props) {
           Your monthly income and growth for the last 6 months.
         </span>
       </p>
-      <div className="h-80 sm:h-96 p-1 xl:px-10">
+      <div className="h-80 sm:h-96 p-1 xl:px-10 text-purple-950">
         <ResponsiveContainer width="100%" height="100%">
           <ComposedChart data={data}>
             <XAxis dataKey="name" axisLine={false} tickLine={false} tick={{ dy: 14 }} />
