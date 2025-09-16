@@ -39,12 +39,3 @@ body {
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
-html, body {
-  height: 100%;
-  overflow: hidden; /* Prevent scroll jank during animations */
-}
-
-#__next {
-  position: relative;
-  height: 100%;
-}
