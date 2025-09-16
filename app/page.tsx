@@ -1,103 +1,112 @@
+"use client";
+
+import { JSX, useState } from "react";
+import { Bell, ChevronLeft, Pencil } from "lucide-react";
 import Image from "next/image";
+import avatar from "@/public/avatar.jpg";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faCaretDown } from "@fortawesome/free-solid-svg-icons";
+import TimePeriodSelector from "@/components/TimePeriodSelector";
+import EarningsSummary from "@/components/EarningChange";
+import InvoicesList from "@/components/InvoiceList";
+import { data, invoices as initialInvoices, statusColors } from "@/json/Dashboard";
+import IncomeTrendChart from "@/components/IncomeTrend";
+import CreateInvoiceCard from "@/components/CreateNewInvoice";
+import { useRouter } from "next/navigation";
+import { motion } from "framer-motion";
 
-export default function Home() {
+export const statusIcons: Record<string, JSX.Element | null> = {
+  Overdue: <Bell className="w-5 h-5 text-gray-500" />,
+  Awaited: <Bell className="w-5 h-5 text-gray-500" />,
+  Draft: <Pencil className="w-5 h-5 text-gray-500" />,
+  "Update Status": <FontAwesomeIcon icon={faCaretDown} className="w-4 h-4 text-white" />,
+};
+
+export default function DashboardPage() {
+
+  const router = useRouter();
+  const [isExiting, setIsExiting] = useState(false);
+
+  const handleBackClick = () => {
+    setIsExiting(true);
+    setTimeout(() => router.push("/home"), 500);
+  };
+
+
+  const [period, setPeriod] = useState("1Month");
+
+  const [invoiceList, setInvoiceList] = useState(initialInvoices);
+  const handleAddInvoice = (newInvoice: typeof initialInvoices[0]) => {
+    setInvoiceList((prev) => [newInvoice, ...prev]);
+  };
+
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
+    <div className="min-h-screen bg-gradient-to-b from-purple-200 to-white ">
+      {/* Top Bar */}
+      <div className="flex items-center justify-between  p-4">
+        <button type="button" onClick={handleBackClick} className="flex text-black items-center justify-start cursor=pointer">
+          {/* <Link href={"/home"} > */}
+          <ChevronLeft className="w-6 h-6" />
+          <span className=" text-gray-950 ">Back</span>
+          {/* </Link> */}
+        </button>
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+        <div>
+          <span className="font-semibold text-gray-950 text-lg">Dashboard</span>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
+        <Image
+          src={avatar}
+          alt="Profile"
+          width={42}
+          height={42}
+          className="rounded-full object-cover"
+          style={{ aspectRatio: "1 / 1" }}
+        />
+      </div>
+      <motion.div
+        initial={{ y: 0, opacity: 1 }}
+        animate={isExiting ? { y: "100%", opacity: 0 } : { y: 0, opacity: 1 }}
+        transition={{ duration: 0.5, ease: "easeInOut" }}
+        // className="bg-white rounded-t-4xl p-4 overflow-y-auto"
+      >
+        <div className=" bg-white rounded-t-4xl p-4">
+          {/* Create New Invoice */}
+          <div className=" flex flex-col sm:flex-row">
+            
+            <CreateInvoiceCard onCreate={handleAddInvoice} />
+
+            {/* Time Period */}
+            <TimePeriodSelector onChange={setPeriod} />
+          </div>
+          {/* Earnings Summary */}
+          <EarningsSummary period={period} />
+
+          <div className="flex flex-col sm:flex-row w-full sm:h-[500px] gap-2">
+            {/* Income Trend */}
+            <div className="sm:w-1/2 p-2">
+              <IncomeTrendChart data={data} />
+            </div>
+
+            {/* Invoices */}
+            <div className="sm:w-1/2 p-2">
+              <div className="h-full bg-white rounded-xl ">
+                <InvoicesList
+                  invoices={invoiceList}
+                  statusColors={statusColors}
+                  statusIcons={statusIcons}
+                />
+              </div>
+            </div>
+          </div>
+
+
+          {/* Footer */}
+          <div className="text-center text-xs text-gray-400 mt-6">
+            <span className="font-bold text-purple-500">Spark</span>
+            <span className="text-black">onomy</span> – sparking the creator economy
+          </div>
+        </div>
+      </motion.div>
     </div>
   );
 }
