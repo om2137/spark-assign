@@ -4,6 +4,7 @@ import Image from "next/image";
 import { ChevronLeft } from "lucide-react";
 import avatar from "@/public/avatar.jpg";
 import Link from "next/link";
+import Logo from "@/public/logo.png"
 
 export default function HomePage() {
   return (
@@ -50,8 +51,13 @@ export default function HomePage() {
 
         {/* Footer */}
         <div className="text-center text-xs text-gray-400 mt-6">
-          <span className="font-bold text-purple-500">Spark</span>
-          <span className="text-black">onomy</span> – sparking the creator economy
+          <Image
+            src={Logo}
+            alt="Sparkonomy Logo"
+            width={80}           
+            height={24}
+            className="object-contain"
+          /> – sparking the creator economy
         </div>
       </div>
     </div>

@@ -14,6 +14,7 @@ import IncomeTrendChart from "@/components/IncomeTrend";
 import CreateInvoiceCard from "@/components/CreateNewInvoice";
 import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
+import Logo from "@/public/logo.png"
 
 export const statusIcons: Record<string, JSX.Element | null> = {
   Overdue: <Bell className="w-5 h-5 text-gray-500" />,
@@ -67,12 +68,12 @@ export default function DashboardPage() {
         initial={{ y: 0, opacity: 1 }}
         animate={isExiting ? { y: "100%", opacity: 0 } : { y: 0, opacity: 1 }}
         transition={{ duration: 0.5, ease: "easeInOut" }}
-        // className="bg-white rounded-t-4xl p-4 overflow-y-auto"
+      // className="bg-white rounded-t-4xl p-4 overflow-y-auto"
       >
         <div className=" bg-white rounded-t-4xl p-4">
           {/* Create New Invoice */}
           <div className=" flex flex-col sm:flex-row">
-            
+
             <CreateInvoiceCard onCreate={handleAddInvoice} />
 
             {/* Time Period */}
@@ -99,11 +100,15 @@ export default function DashboardPage() {
             </div>
           </div>
 
-
-          {/* Footer */}
-          <div className="text-center text-xs text-gray-400 mt-6">
-            <span className="font-bold text-purple-500">Spark</span>
-            <span className="text-black">onomy</span> – sparking the creator economy
+          <div className="flex flex-col text-center text-xs text-gray-400 mt-6 items-center justify-center gap-2">
+            <Image
+              src={Logo}
+              alt="Sparkonomy Logo"
+              width={80}            // adjust size as needed
+              height={24}
+              className="object-contain"
+            />
+            <span>sparking the creator economy</span>
           </div>
         </div>
       </motion.div>
